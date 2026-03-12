@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建窗口 - RoxyBrowser</title>
+    <link rel="stylesheet" href="css/console.css">
+    <link rel="stylesheet" href="css/create-browser.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="console-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>RoxyBrowser</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="console.html" class="nav-item">
+                    <i class="fas fa-th-large"></i>
+                    <span>控制台</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>新建窗口</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-folder"></i>
+                    <span>分组管理</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>设置</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 顶部栏 -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button class="btn-back" onclick="window.location.href='console.html'">
+                        <i class="fas fa-arrow-left"></i>
+                        返回
+                    </button>
+                    <h1 class="page-title">创建窗口</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="user-info">
+                        <img src="https://via.placeholder.com/32" alt="User" class="user-avatar">
+                        <span id="userEmail">user@example.com</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 创建窗口表单 -->
+            <div class="create-form-container">
+                <!-- 选项卡 -->
+                <div class="form-tabs">
+                    <button class="form-tab active" data-tab="single">
+                        <i class="fas fa-user"></i>
+                        单个创建
+                    </button>
+                </div>
+
+                <!-- 表单内容 -->
+                <div class="form-content">
+                    <!-- 右上角：不使用模板 -->
+                    <div class="form-header">
+                        <h2>窗口信息</h2>
+                        <button class="btn-template">
+                            <i class="fas fa-file-alt"></i>
+                            不使用模板
+                        </button>
+                    </div>
+
+                    <form id="createBrowserForm">
+                        <!-- 窗口名称 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-signature"></i>
+                                窗口名称
+                            </label>
+                            <input 
+                                type="text" 
+                                class="form-input" 
+                                placeholder="未命名窗口" 
+                                id="browserName"
+                            >
+                        </div>
+
+                        <!-- 系统 & 内核 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-laptop"></i>
+                                系统 & 内核
+                            </label>
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <div class="select-wrapper">
+                                        <i class="fab fa-windows select-icon"></i>
+                                        <select class="form-select" id="osType">
+                                            <option value="windows">Windows 11</option>
+                                            <option value="windows10">Windows 10</option>
+                                            <option value="macos">Mac OS</option>
+                                            <option value="android">Android</option>
+                                            <option value="linux">Linux</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-col">
+                                    <div class="select-wrapper">
+                                        <i class="fab fa-chrome select-icon"></i>
+                                        <select class="form-select" id="browserKernel">
+                                            <option value="chrome143">RoxyChrome 143</option>
+                                            <option value="chrome140">RoxyChrome 140</option>
+                                            <option value="chrome138">RoxyChrome 138</option>
+                                            <option value="chrome135">RoxyChrome 135</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User-Agent -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user-secret"></i>
+                                User-Agent
+                            </label>
+                            <div class="textarea-wrapper">
+                                <textarea 
+                                    class="form-textarea" 
+                                    id="userAgent"
+                                    rows="3"
+                                    placeholder="Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36..."
+                                ></textarea>
+                                <button type="button" class="btn-icon-random" title="随机生成">
+                                    <i class="fas fa-random"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 搜索引擎 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-search"></i>
+                                搜索引擎
+                            </label>
+                            <div class="select-wrapper">
+                                <i class="fab fa-google select-icon"></i>
+                                <select class="form-select" id="searchEngine">
+                                    <option value="google">Google</option>
+                                    <option value="bing">Microsoft Bing</option>
+                                    <option value="yahoo">Yahoo</option>
+                                    <option value="duckduckgo">DuckDuckGo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 代理 IP -->
+                        <div class="form-group proxy-section">
+                            <label class="form-label">
+                                <i class="fas fa-globe"></i>
+                                代理 IP
+                            </label>
+                            <div class="proxy-info" id="proxyInfo">
+                                <div class="proxy-current">
+                                    <span class="proxy-label">当前：</span>
+                                    <span class="proxy-location" id="proxyLocation">US/Kansas City(212.107.29.67)</span>
+                                    <i class="fas fa-info-circle proxy-info-icon" title="代理信息"></i>
+                                </div>
+                                <div class="proxy-actions">
+                                    <button type="button" class="btn-proxy btn-buy" id="buyProxyBtn">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        购买
+                                    </button>
+                                    <button type="button" class="btn-proxy btn-select">
+                                        <i class="fas fa-sync-alt"></i>
+                                        选择
+                                    </button>
+                                    <button type="button" class="btn-proxy btn-add" id="addProxyBtn">
+                                        <i class="fas fa-plus"></i>
+                                        添加
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- 已添加的代理卡片列表 -->
+                            <div class="proxy-cards" id="proxyCards"></div>
+                        </div>
+
+                        <!-- 平台账号 -->
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user-circle"></i>
+                                平台账号
+                            </label>
+                            <div class="proxy-info">
+                                <div class="proxy-current">
+                                    <span class="proxy-label">暂未选择平台账号</span>
+                                </div>
+                                <div class="proxy-actions">
+                                    <button type="button" class="btn-proxy btn-select">
+                                        <i class="fas fa-sync-alt"></i>
+                                        选择
+                                    </button>
+                                    <button type="button" class="btn-proxy btn-add">
+                                        <i class="fas fa-plus"></i>
+                                        添加
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 高级选项（折叠） -->
+                        <div class="form-group">
+                            <button type="button" class="btn-collapse" id="advancedToggle">
+                                <i class="fas fa-chevron-down"></i>
+                                高级选项
+                            </button>
+                            <div class="advanced-options" id="advancedOptions">
+                                <!-- 分辨率 -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-desktop"></i>
+                                        分辨率
+                                    </label>
+                                    <div class="form-row">
+                                        <div class="form-col">
+                                            <input type="number" class="form-input" placeholder="1920" value="1920">
+                                        </div>
+                                        <div class="form-col-auto">
+                                            <span style="padding: 0 8px;">×</span>
+                                        </div>
+                                        <div class="form-col">
+                                            <input type="number" class="form-input" placeholder="1080" value="1080">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 时区 -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-clock"></i>
+                                        时区
+                                    </label>
+                                    <select class="form-select">
+                                        <option value="auto">自动（跟随IP）</option>
+                                        <option value="utc-5">GMT-5:00 (美国东部)</option>
+                                        <option value="utc-8">GMT-8:00 (美国西部)</option>
+                                        <option value="utc+8">GMT+8:00 (中国)</option>
+                                    </select>
+                                </div>
+
+                                <!-- 语言 -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <i class="fas fa-language"></i>
+                                        语言
+                                    </label>
+                                    <select class="form-select">
+                                        <option value="en-US">English (United States)</option>
+                                        <option value="zh-CN">中文（简体）</option>
+                                        <option value="ja-JP">日本語</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="window.location.href='console.html'">
+                                <i class="fas fa-times"></i>
+                                取消
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-check"></i>
+                                创建窗口
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/create-browser.js"></script>
+</body>
+</html>

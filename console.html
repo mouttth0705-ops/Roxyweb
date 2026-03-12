@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoxyBrowser - 控制台</title>
+    <link rel="stylesheet" href="css/console.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>RoxyBrowser</span>
+            </div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-browser"></i>
+                    <span>全部窗口</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-share-nodes"></i>
+                    <span>共享窗口</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>回收站</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="section-title">快捷操作</div>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-layer-group"></i>
+                    <span>手动分组</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-robot"></i>
+                    <span>代理管理</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="section-title">扩展</div>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>批量导出</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-puzzle-piece"></i>
+                    <span>API & MCP</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="section-title">团队协作</div>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>团队</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item">
+                <i class="fas fa-file-alt"></i>
+                <span>使用手册</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-life-ring"></i>
+                <span>帮助中心</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>操作日志</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部栏 -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <div class="workspace-info">
+                    <i class="fas fa-briefcase"></i>
+                    <span>workspace70-a.v003.space</span>
+                    <span class="info-badge">
+                        <i class="fas fa-info-circle"></i>
+                        TM序列号 [223.105.3.223]
+                    </span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <button class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <button class="icon-btn">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=User&background=667eea&color=fff" alt="User" class="user-avatar">
+                    <span id="userEmail">user@example.com</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- 窗口管理区 -->
+        <div class="console-container">
+            <div class="console-header">
+                <h2>
+                    <i class="fas fa-browser"></i>
+                    全部窗口
+                </h2>
+            <div class="console-actions">
+                <button class="btn btn-primary" id="createBrowserBtn">
+                    <i class="fas fa-plus"></i>
+                    新建窗口
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i>
+                    刷新
+                </button>
+            </div>
+            </div>
+
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-tabs">
+                    <button class="filter-tab active">全部</button>
+                    <button class="filter-tab">已打开</button>
+                    <button class="filter-tab">最近使用</button>
+                    <button class="filter-tab">
+                        <i class="fas fa-folder"></i>
+                        我的分组
+                    </button>
+                    <button class="filter-tab">
+                        <i class="fas fa-filter"></i>
+                        筛选
+                    </button>
+                </div>
+                <div class="filter-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="搜索 Ctrl + F">
+                    </div>
+                    <button class="icon-btn">
+                        <i class="fas fa-download"></i>
+                        批量导出
+                    </button>
+                    <div class="view-toggle">
+                        <button class="icon-btn active">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button class="icon-btn">
+                            <i class="fas fa-th"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 浏览器列表 -->
+            <div class="browser-list">
+                <table class="browser-table">
+                    <thead>
+                        <tr>
+                            <th width="40" style="text-align: center;">
+                                <input type="checkbox" id="selectAll">
+                            </th>
+                            <th width="100">ID</th>
+                            <th width="50" style="text-align: center;" title="操作系统">
+                                <i class="fas fa-desktop"></i>
+                            </th>
+                            <th width="50" style="text-align: center;" title="国家">
+                                <i class="fas fa-flag"></i>
+                            </th>
+                            <th width="50" style="text-align: center;" title="平台">
+                                <i class="fas fa-plus-circle"></i>
+                            </th>
+                            <th width="200">窗口名称</th>
+                            <th width="120" style="text-align: center;">操作</th>
+                        </tr>
+                    </thead>                    <tbody id="browserTableBody">
+                        <tr class="browser-row">
+                            <td>
+                                <input type="checkbox">
+                            </td>
+                            <td>
+                                <div class="browser-name">
+                                    <i class="fas fa-browser"></i>
+                                    <span>Roxy 1</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="group-badge">
+                                    <i class="fas fa-folder"></i>
+                                    打印
+                                </span>
+                            </td>
+                            <td>
+                                <i class="fas fa-copy"></i>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <i class="fas fa-tag"></i>
+                            </td>
+                            <td>
+                                <span class="status-badge status-idle">未启用窗口</span>
+                            </td>
+                            <td>2025/12/08 14:39:57</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-open" title="打开">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn-action" title="编辑">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action" title="更多">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="browser-row">
+                            <td>
+                                <input type="checkbox">
+                            </td>
+                            <td>
+                                <div class="browser-name">
+                                    <i class="fas fa-browser"></i>
+                                    <span>Roxy 2</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="group-badge">
+                                    <i class="fas fa-folder"></i>
+                                    打印
+                                </span>
+                            </td>
+                            <td>
+                                <i class="fab fa-google"></i>
+                                <span>MOD-1</span>
+                            </td>
+                            <td>-</td>
+                            <td>
+                                <i class="fas fa-tag"></i>
+                            </td>
+                            <td>
+                                <span class="status-badge status-idle">未启用窗口</span>
+                            </td>
+                            <td>2025/12/08 18:38:44</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-open" title="打开">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <button class="btn-action" title="编辑">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action" title="更多">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+                <div class="pagination-info">
+                    当前显示 1-5，共 5 个
+                </div>
+                <div class="pagination-controls">
+                    <button class="btn-page" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn-page active">1</button>
+                    <button class="btn-page" disabled>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/console.js"></script>
+</body>
+</html>
+

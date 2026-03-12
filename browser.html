@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoxyBrowser - 浏览器窗口</title>
+    <link rel="stylesheet" href="css/browser.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="browser-container">
+        <!-- 左侧AI助手区域 -->
+        <aside class="ai-sidebar">
+            <div class="ai-header">
+                <div class="ai-title">
+                    <i class="fas fa-robot"></i>
+                    <h2>AI 助手</h2>
+                </div>
+                <button class="btn-minimize" title="最小化">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+            
+            <div class="ai-chat-container">
+                <div class="ai-messages" id="aiMessages">
+                    <div class="ai-message ai-assistant">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>您好！我是您的AI助手，可以帮助您操作浏览器、填写表单、搜索信息等。有什么需要帮助的吗？</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-input-area">
+                    <div class="quick-actions">
+                        <button class="quick-btn" data-action="screenshot">
+                            <i class="fas fa-camera"></i>
+                            截图
+                        </button>
+                        <button class="quick-btn" data-action="fill-form">
+                            <i class="fas fa-edit"></i>
+                            填表
+                        </button>
+                        <button class="quick-btn" data-action="search">
+                            <i class="fas fa-search"></i>
+                            搜索
+                        </button>
+                    </div>
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="aiInput" 
+                            placeholder="输入您的问题或指令..."
+                            rows="3"
+                        ></textarea>
+                        <button class="btn-send" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右侧浏览器投屏区域 -->
+        <main class="browser-viewport">
+            <div class="browser-toolbar">
+                <div class="toolbar-left">
+                    <button class="toolbar-btn" title="返回">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="toolbar-btn" title="前进">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="toolbar-btn" title="刷新">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <div class="url-bar">
+                        <i class="fas fa-lock"></i>
+                        <input type="text" id="urlInput" value="https://www.instagram.com" readonly>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <div class="browser-info">
+                        <span class="proxy-badge">
+                            <i class="fas fa-globe"></i>
+                            US Proxy
+                        </span>
+                        <span class="fingerprint-badge">
+                            <i class="fas fa-fingerprint"></i>
+                            独立指纹
+                        </span>
+                    </div>
+                    <button class="toolbar-btn" title="设置">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="toolbar-btn" title="关闭">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="browser-content" id="browserContent">
+                <div class="loading-screen">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <p>正在连接远程浏览器...</p>
+                    <div class="loading-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/browser.js"></script>
+</body>
+</html>
+
